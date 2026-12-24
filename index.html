@@ -7,11 +7,11 @@
 <title>The Count of Monte Cristo: Character Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica&family=IM+Fell+English&family=Lato&family=Playball&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#101d3a; --navy2:#1a2a50; --edge:#33467a; --bone:#efe6d2; --bone2:#dccfb2; --ink:#111; --soft:#b9c3dc;
-  --hand:'Courgette','Segoe Print','Bradley Hand',cursive;
+  --title:'Playball','Segoe Print',cursive; --name:'IM Fell English',Georgia,serif; --aka:'IM Fell DW Pica',Georgia,serif; --info:'Lato',system-ui,sans-serif;
   --text:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--navy);color:var(
 body{display:flex;flex-direction:column;height:100dvh}
 header{padding:calc(8px + env(safe-area-inset-top)) 12px 10px;background:var(--navy2);border-bottom:1px solid var(--edge);display:grid;gap:8px;z-index:2}
 .bar{display:flex;align-items:center;gap:2px}
-h1{font:400 1.2rem/1.2 var(--hand);margin:0}
+h1{font:400 1.36rem/1.1 var(--title);margin:0}
 #more{width:44px;height:44px;margin:-9px 0;padding:0;border:0;background:none;display:grid;place-items:center}
 #more svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}
 .shut #more svg{transform:none}
@@ -33,20 +33,20 @@ main{position:relative;flex:1;min-height:0}
 #map:active{cursor:grabbing}
 .line{fill:none;stroke:#cfd6e6;stroke-width:1.8;opacity:.75;stroke-linecap:round}
 .line.love{stroke:#f0a3b4}.line.foe{stroke:#f08a72;stroke-dasharray:7 5}.line.family{stroke:#e8cf8e}.line.work{stroke:#9cc3ee}.line.friend{stroke:#a5d6b0}
-.lbl{font-family:var(--text);font-size:13px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.lbl{font-family:var(--info);font-size:13.3px;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .tag{pointer-events:none}.tag rect{fill:#0b1530;stroke:#cfd6e6;stroke-width:1}
 .tag.love rect{stroke:#f0a3b4}.tag.foe rect{stroke:#f08a72}.tag.family rect{stroke:#e8cf8e}.tag.work rect{stroke:#9cc3ee}.tag.friend rect{stroke:#a5d6b0}
 .edge.extra{display:none}svg.focus .edge.extra.on{display:inline}
 .node{cursor:pointer;outline:none}
 .node rect{fill:var(--bone);stroke:var(--bone2);stroke-width:1.5}
-.node text{font-family:var(--hand);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.node .role{font-family:var(--text);font-size:11px;fill:#4a4234}
+.node text{font-family:var(--name);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.node .role{font-family:var(--info);font-size:11.2px;fill:#4a4234}
 .node.dead rect{fill:#8d8f99;stroke:#75798a}.node.dead .role{fill:#1d1e24}
 .node.upd rect,.node.new rect{stroke:#ffb91f;stroke-width:4}   /* gold outline: something changed; gold fill as well: new character */
 .node.new:not(.dead) rect{fill:#ffe08a}
 .glow{fill:none;stroke:#ffb91f;stroke-width:8;opacity:.5;stroke-linecap:round}
 .tag.upd rect{fill:#ffcf5c;stroke:#ffcf5c}.tag.upd .lbl{fill:#111}
-.node .aka{fill:#33302a}
+.node .aka{font-family:var(--aka);fill:#33302a}
 .node.sel rect,.node:focus-visible rect{stroke:#6fbcff;stroke-width:5}
 svg.focus .node:not(.on){opacity:.15} svg.focus .edge:not(.on){opacity:.08}
 svg.focus .node.on{opacity:1} svg.focus .edge.on .line{opacity:1;stroke-width:2.4}
@@ -60,7 +60,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible,.switch:focus-wi
 #sheet.open{transform:none;visibility:visible}
 .top{display:flex;align-items:flex-start;gap:10px;padding:14px 12px 10px 18px;border-bottom:1px solid var(--bone2)}
 .top div{flex:1;min-width:0}
-.top h2{font:400 1.55rem/1.15 var(--hand);margin:0}
+.top h2{font:400 1.6rem/1.15 var(--name);margin:0}
 .top p{margin:3px 0 0;font-size:.9rem;color:#4a4234}
 #close{flex:none;background:transparent;color:var(--ink);border-color:#a89a7a}
 .body{overflow:auto;padding:4px 18px calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
@@ -137,6 +137,8 @@ function fillChapters(){
 /* ---------- layout: one permanent map from src/layout.py. Edmond is (0, 0); every chapter only adds to it ---------- */
 const mentions=(id,t)=>{let n=0;const c=COUNTS[id]||{};for(const k in c)if(+k<=t)n+=c[k];return n};
 const cv=document.createElement('canvas').getContext('2d');
+/* fonts for measuring; keep in step with the CSS and with layout.py. NAME and AKA are how much larger those fonts are drawn, as they run narrow */
+const NAME=1.034,AKA=1.117,FONT={name:fs=>fs*NAME+"px 'IM Fell English', Georgia, serif",aka:fs=>fs*AKA+"px 'IM Fell DW Pica', Georgia, serif",role:'11.2px Lato, system-ui, sans-serif',label:'13.3px Lato, system-ui, sans-serif'};
 function wrap(name){
   const w=name.split(' '); if(w.length<2||name.length<11)return[name];
   let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.max(a.length,b.length);if(!best||d<best.d)best={d,l:[a,b]}}
@@ -152,10 +154,10 @@ function build(){
     const fs=15+23*Math.sqrt(raw[c.id]/top), name=latest(c.name,t)[1], dead=c.died&&c.died[0]<=t;
     const aka=(latest(c.aka||[],t)||[0,[]])[1],af=Math.min(17,Math.max(13,fs*.5)); // other names the reader now knows
     const lines=wrap(name); if(dead)lines[lines.length-1]+=' †';
-    cv.font=fs+"px Courgette, 'Segoe Print', cursive";
+    cv.font=FONT.name(fs);
     let w=Math.max(...lines.map(l=>cv.measureText(l).width));
-    cv.font=af+"px Courgette, 'Segoe Print', cursive"; for(const a of aka)w=Math.max(w,cv.measureText(a).width);
-    const role=latest(c.role,t)[1]; cv.font='11px system-ui, sans-serif'; w=Math.max(w,cv.measureText(role).width);
+    cv.font=FONT.aka(af); for(const a of aka)w=Math.max(w,cv.measureText(a).width);
+    const role=latest(c.role,t)[1]; cv.font=FONT.role; w=Math.max(w,cv.measureText(role).width);
     const [x,y]=LAYOUT.nodes[c.id];
     return{c,id:c.id,x,y,fs,lines,aka,af,role,dead,name,fresh:isNew(c.name[0][0]),upd:[c.name,c.role,c.aka||[],c.aliases,c.moments,c.quotes,c.died?[c.died]:[]].some(l=>l.some(i=>isNew(i[0]))),w:w+fs*.9+6,h:lines.length*fs*1.18+aka.length*af*1.2+14+fs*.55};
   });
@@ -175,7 +177,7 @@ function route(P,li){
 }
 let extras=[],tags=[],ends=[];
 function tag(g,e,x,y){
-  cv.font='13px system-ui, sans-serif';const w=cv.measureText(e.label).width+14,t=el('g',{class:'tag '+e.kind+(e.upd?' upd':''),transform:`translate(${x} ${y})`},g);
+  cv.font=FONT.label;const w=cv.measureText(e.label).width+14,t=el('g',{class:'tag '+e.kind+(e.upd?' upd':''),transform:`translate(${x} ${y})`},g);
   el('rect',{x:-w/2,y:-11,width:w,height:22,rx:11},t);el('text',{class:'lbl'},t).textContent=e.label;return{x,y,w,h:22,a:e.a.id,b:e.b.id};
 }
 function draw(edges,extra){
@@ -188,9 +190,9 @@ function draw(edges,extra){
     const g=el('g',{class:'node'+(n.dead?' dead':'')+(n.fresh?' new':n.upd?' upd':''),'data-id':n.id,transform:`translate(${n.x} ${n.y})`,tabindex:0,role:'button','aria-label':`${n.name}, ${n.role}${n.dead?', dead':''}${n.fresh?', new in this chapter':n.upd?', updated in this chapter':''}`},gN);
     el('rect',{x:-n.w/2,y:-n.h/2,width:n.w,height:n.h,rx:Math.min(16,n.h/2.6)},g);
     const lh=n.fs*1.18,ah=n.af*1.2,y0=-(n.lines.length*lh+n.aka.length*ah+13)/2+lh/2,ya=y0+(n.lines.length-.5)*lh;
-    n.lines.forEach((l,i)=>{const x=el('text',{y:y0+i*lh,'font-size':n.fs},g);x.textContent=l});
-    n.aka.forEach((a,i)=>{el('text',{class:'aka',y:ya+(i+.5)*ah,'font-size':n.af},g).textContent=a});
-    el('text',{class:'role',y:ya+n.aka.length*ah+7},g).textContent=n.role;
+    n.lines.forEach((l,i)=>{const x=el('text',{y:y0+i*lh,'font-size':n.fs*NAME},g);x.textContent=l});
+    n.aka.forEach((a,i)=>{el('text',{class:'aka',y:ya+(i+.5)*ah+2,'font-size':n.af*AKA},g).textContent=a});
+    el('text',{class:'role',y:ya+n.aka.length*ah+(n.aka.length?8:7)},g).textContent=n.role;
   }
   highlight();
 }
@@ -200,7 +202,7 @@ function showExtras(on){
   const boxes=[...nodes.filter(n=>on.has(n.id)),...tags.filter(t=>t.a===sel||t.b===sel)];
   for(const {e,g,gl} of extras){
     g.textContent=gl.textContent='';if(e.a.id!==sel&&e.b.id!==sel)continue;
-    const a=e.a,b=e.b,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;cv.font='13px system-ui, sans-serif';const lw=cv.measureText(e.label).width+18;let best=null;
+    const a=e.a,b=e.b,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;cv.font=FONT.label;const lw=cv.measureText(e.label).width+18;let best=null;
     for(const o of [0,60,-60,130,-130,220,-220,330,-330,460,-460,620,-620])for(const f of [.5,.38,.62,.27,.73]){
       const c=[(a.x+b.x)/2-dy/d*o,(a.y+b.y)/2+dx/d*o],pt=u=>[(1-u)**2*a.x+2*u*(1-u)*c[0]+u*u*b.x,(1-u)**2*a.y+2*u*(1-u)*c[1]+u*u*b.y],m=pt(f);let cost=Math.abs(o)/200+Math.abs(f-.5);
       for(const q of boxes){if(Math.abs(q.x-m[0])<(q.w+lw)/2&&Math.abs(q.y-m[1])<(q.h+26)/2)cost+=30;
@@ -293,7 +295,7 @@ addEventListener('resize',resized);
 showMinor=!!store.get('minor');$('minor').checked=showMinor;
 showUpdates=store.get('updates')!=='0';$('updates').checked=showUpdates;ribbon(store.get('ribbon')!=='0');
 fillEditions();fillChapters();refresh();center(READABLE);
-if(document.fonts)document.fonts.load("20px Courgette").then(f=>{if(f.length)refresh()}).catch(()=>{});
+if(document.fonts)for(const f of ['IM Fell English','IM Fell DW Pica','Lato'])document.fonts.load(`20px "${f}"`).then(l=>{if(l.length)refresh()}).catch(()=>{});
 </script>
 </body>
 </html>
